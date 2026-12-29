@@ -13,7 +13,7 @@
 ## Features
 
 - Badge slides diagonally onto a notification bell and pops with a spring easing.
-- Clicking the bell toggles the badge open and closed independently of the trigger.
+- The Animate button toggles the badge open and closed; the bell stays stationary.
 - Original red badge styling, shadows, sizing, and motion timing.
 - Reduced-motion support disables the animation and transitions.
 - Pure-black page with a centered, responsive `#141414` container.
@@ -29,7 +29,7 @@
 
 1. Open the `Notification Badge` project folder.
 2. Open `index.html` in a modern web browser.
-3. Click the bell to hide or show the notification badge.
+3. Click **Animate** to show or hide the notification badge.
 
 ## Integration Guide
 
@@ -38,31 +38,24 @@ Include the stylesheet and script, then use the original namespaced badge struct
 ```html
 <link rel="stylesheet" href="style.css">
 
-<button type="button" class="bell" id="bell" aria-label="Notifications" aria-pressed="true">
-  <!-- Place your bell icon or trigger contents here -->
-  <span class="t-badge" id="bellBadge" data-open="true" aria-hidden="true">
-    <span class="t-badge-dot">1</span>
+<button type="button" class="bell" id="bell" aria-label="Notifications" aria-pressed="false" data-badge-open="false">
+  <!-- Place the original 16px bell SVG here -->
+  <span class="bell-badge" aria-hidden="true">
+    <span class="bell-badge-inner">1</span>
   </span>
 </button>
+<button type="button" class="btn-animate" id="animateButton" aria-pressed="false">Animate</button>
 
 <script src="script.js"></script>
 ```
 
-Toggle `data-open="true"` or `data-open="false"` on `.t-badge`. The badge wrapper controls the slide animation, while `.t-badge-dot` controls the pop, fade, and blur transitions.
+Toggle `data-badge-open="true"` or `data-badge-open="false"` on `.bell`. The outer `.bell-badge` slides into position while `.bell-badge-inner` independently scales, fades, and blurs.
 
 ## Customization
 
-Edit the badge variables in `style.css` to tune the original motion:
+The original `--p1-*` variables in `style.css` control the slide, pop, fade, blur, offsets, and easing. `.component-shell` sets the centered dark stage and its border radius.
 
-- `--badge-slide-dur` sets the slide duration.
-- `--badge-pop-dur` and `--badge-pop-close-dur` set open and close scale durations.
-- `--badge-fade-dur` and `--badge-fade-close-dur` set open and close fade durations.
-- `--badge-blur` sets the closed blur amount.
-- `--badge-offset-x` and `--badge-offset-y` set the diagonal slide offset.
-- `--badge-slide-ease`, `--badge-pop-ease`, and `--badge-close-ease` set the motion easing curves.
-- `.component-shell` controls the centered dark stage background and border radius.
-
-Keep the `.t-badge`, `.t-badge[data-open]`, `.t-badge-dot`, and `@media (prefers-reduced-motion: reduce)` rules together to preserve the reference behavior.
+Keep the badge transition rules and `@media (prefers-reduced-motion: reduce)` guard together to preserve the reference behavior.
 
 <div align="center">
 

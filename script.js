@@ -1,8 +1,14 @@
 var bell = document.getElementById("bell");
-var badge = document.getElementById("bellBadge");
+var animateButton = document.getElementById("animateButton");
 
-bell.addEventListener("click", function () {
-  var open = badge.getAttribute("data-open") === "true";
-  badge.setAttribute("data-open", String(!open));
-  bell.setAttribute("aria-pressed", String(!open));
-});
+function toggleBadge() {
+  var open = bell.getAttribute("data-badge-open") === "true";
+  var nextOpen = String(!open);
+
+  bell.setAttribute("data-badge-open", nextOpen);
+  bell.setAttribute("aria-pressed", nextOpen);
+  animateButton.setAttribute("aria-pressed", nextOpen);
+}
+
+bell.addEventListener("click", toggleBadge);
+animateButton.addEventListener("click", toggleBadge);
